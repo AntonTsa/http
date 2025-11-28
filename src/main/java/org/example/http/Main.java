@@ -15,15 +15,16 @@ public class Main {
      * @param args - args
      */
     public static void main(String[] args) {
-        HttpStatusChecker checker = new HttpStatusChecker();
-        try {
-            String link = checker.getStatusImage(204);
-            System.out.println("Link of 204: " + link);
+        HttpStatusImageDownloader downloader = new HttpStatusImageDownloader();
+        int[] statusCodes = {200, 201, 204, 301, 400, 401, 403, 404, 500, 502, 503};
 
-            link = checker.getStatusImage(1000);
-            System.out.println("Link of 1000: " + link);
-        } catch (IllegalArgumentException e) {
-            LOGGER.error(e.getMessage());
+        for (int code : statusCodes) {
+            try {
+                downloader.downloadStatusImage(code);
+            } catch (IllegalArgumentException e) {
+                LOGGER.error(e.getMessage());
+            }
         }
+
     }
 }
