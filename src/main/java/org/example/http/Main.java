@@ -16,7 +16,7 @@ public class Main {
      */
     public static void main(String[] args) {
         HttpStatusImageDownloader downloader = new HttpStatusImageDownloader();
-        int[] statusCodes = {200, 201, 204, 301, 400, 401, 403, 404, 500, 502, 503};
+        int[] statusCodes = {200, 201, 204, 301, 400, 401, 403, 404, 500, 502, 503, 1200};
 
         for (int code : statusCodes) {
             try {

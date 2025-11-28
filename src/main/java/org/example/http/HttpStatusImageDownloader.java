@@ -1,10 +1,6 @@
 package org.example.http;
 
 import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.slf4j.Logger;
@@ -25,28 +21,12 @@ public class HttpStatusImageDownloader {
     public void downloadStatusImage(int code) {
         try {
             String url = checker.getStatusImage(code);
-            URI uri = new URI(url);
-
-            HttpRequest request = HttpRequest.newBuilder()
-                    .GET()
-                    .uri(uri)
-                    .build();
-
-            HttpClient client = HttpClient.newBuilder().build();
-
-            HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
-
-            if (response.statusCode() == 200) {
-                // Створюємо директорію, якщо її немає
-                saveFile(code, response.body());
-            } else {
-                LOGGER.error("Error: received status {}", response.statusCode());
-            }
-
-            client.close();
-        } catch (Exception e) {
+            byte[] data = checker.getImageByUrl(url);
+            saveFile(code, data);
+        } catch (IllegalArgumentException e) {
             LOGGER.error(e.getMessage());
         }
+
     }
 
     private void saveFile(int code, byte[] data) {
@@ -63,7 +43,7 @@ public class HttpStatusImageDownloader {
                 LOGGER.info("File already exists: {}", output.toAbsolutePath());
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            LOGGER.error(e.getMessage());
         }
     }
 }
