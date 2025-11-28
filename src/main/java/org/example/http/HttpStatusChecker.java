@@ -1,7 +1,5 @@
 package org.example.http;
 
-import static java.nio.charset.StandardCharsets.UTF_8;
-
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -37,9 +35,9 @@ public class HttpStatusChecker {
                     .build();
 
             HttpClient client = HttpClient.newBuilder().build();
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
 
-            memo.put(url, response.body().getBytes(UTF_8));
+            memo.put(url, response.body());
 
             statusCode = response.statusCode();
 

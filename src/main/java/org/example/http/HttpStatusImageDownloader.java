@@ -24,6 +24,7 @@ public class HttpStatusImageDownloader {
             byte[] data = checker.getImageByUrl(url);
             saveFile(code, data);
         } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
             LOGGER.error(e.getMessage());
         }
 
